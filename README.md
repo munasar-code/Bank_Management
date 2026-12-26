@@ -19,4 +19,5 @@ A desktop-based Bank Account Management System developed using C#, Windows Forms
 
 ## Purpose
 This project was developed to practice desktop application development, database connectivity, SQL operations, and CRUD functionality using C# and SQL Server.
-<img width="959" height="501" alt="image" src="https://github.com/user-attachments/assets/ddbd7b53-da75-403d-9163-c61954c2c215" />
+<img width="692" height="410" alt="image" src="https://github.com/user-attachments/assets/10deb7cf-ecc8-44b7-b626-2493ced4e330" />
+
