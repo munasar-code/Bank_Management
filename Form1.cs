@@ -21,6 +21,7 @@ namespace BankAssignment
             btnDelete.Click += btnDelete_Click;
             btnClear.Click += btnClear_Click;
             btnCount.Click += btnCount_Click;
+            btnLoad.Click += btnLoad_Click;
 
             dataGridView1.CellClick += dataGridView1_CellClick;
         }
@@ -200,6 +201,22 @@ namespace BankAssignment
                 con.Open();
 
                 lblDisplayCount.Text = cmd.ExecuteScalar().ToString();
+            }
+        }
+
+        // LOAD RECORDS BUTTON
+        private void btnLoad_Click(object sender, EventArgs e)
+        {
+            using (SqlConnection con = new SqlConnection(cs))
+            {
+                con.Open();
+                SqlCommand cmd = new SqlCommand("SELECT * FROM Accounts", con);
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    DataTable dt = new DataTable();
+                    dt.Load(reader);
+                    dataGridView1.DataSource = dt;
+                }
             }
         }
 
