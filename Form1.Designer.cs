@@ -1,331 +1,247 @@
-﻿namespace BankAssignment
+using System.Drawing;
+using System.Windows.Forms;
+
+namespace BankAssignment
 {
     partial class Form1
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
+        private Label label1;
+        private GroupBox GBInfo;
+        private Label lblHeader;
+        private TextBox txtDataCreated;
+        private TextBox txtAccountName;
+        private TextBox txtDeposit;
+        private TextBox txtAccountID;
+        private Label lblDataCreated;
+        private Label lblAccountName;
+        private Label lblDeposit;
+        private Label lblAccountID;
+        private Button btnCount;
+        private Button btnClear;
+        private Button btnDelete;
+        private Button btnUpdate;
+        private Button btnSave;
+        private Button btnLoad;
+        private GroupBox GBCount;
+        private Label lblDisplayCount;
+        private Label lblSecondCount;
+        private DataGridView dataGridView1;
+        private Label lblRecords;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
-            if (disposing && (components != null))
-            {
-                components.Dispose();
-            }
+            if (disposing && components != null) components.Dispose();
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
-
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
-            this.label1 = new System.Windows.Forms.Label();
-            this.GBInfo = new System.Windows.Forms.GroupBox();
-            this.btnCount = new System.Windows.Forms.Button();
-            this.btnClear = new System.Windows.Forms.Button();
-            this.btnDelete = new System.Windows.Forms.Button();
-            this.btnUpdate = new System.Windows.Forms.Button();
-            this.btnSave = new System.Windows.Forms.Button();
-            this.txtDataCreated = new System.Windows.Forms.TextBox();
-            this.txtAccountName = new System.Windows.Forms.TextBox();
-            this.txtDeposit = new System.Windows.Forms.TextBox();
-            this.txtAccountID = new System.Windows.Forms.TextBox();
-            this.lblDataCreated = new System.Windows.Forms.Label();
-            this.lblAccountName = new System.Windows.Forms.Label();
-            this.lblDeposit = new System.Windows.Forms.Label();
-            this.lblAccountID = new System.Windows.Forms.Label();
-            this.lblHeader = new System.Windows.Forms.Label();
-            this.GBCount = new System.Windows.Forms.GroupBox();
-            this.lblDisplayCount = new System.Windows.Forms.Label();
-            this.lblSecondCount = new System.Windows.Forms.Label();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.GBInfo.SuspendLayout();
-            this.GBCount.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            this.label1 = new Label();
+            this.GBInfo = new GroupBox();
+            this.lblHeader = new Label();
+            this.txtDataCreated = new TextBox();
+            this.txtAccountName = new TextBox();
+            this.txtDeposit = new TextBox();
+            this.txtAccountID = new TextBox();
+            this.lblDataCreated = new Label();
+            this.lblAccountName = new Label();
+            this.lblDeposit = new Label();
+            this.lblAccountID = new Label();
+            this.btnCount = new Button();
+            this.btnClear = new Button();
+            this.btnDelete = new Button();
+            this.btnUpdate = new Button();
+            this.btnSave = new Button();
+            this.btnLoad = new Button();
+            this.GBCount = new GroupBox();
+            this.lblDisplayCount = new Label();
+            this.lblSecondCount = new Label();
+            this.dataGridView1 = new DataGridView();
+            this.lblRecords = new Label();
             this.SuspendLayout();
-            // 
-            // label1
-            // 
-            this.label1.BackColor = System.Drawing.Color.DodgerBlue;
-            this.label1.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.ForeColor = System.Drawing.Color.White;
-            this.label1.Location = new System.Drawing.Point(0, 0);
+            this.label1.Location = new Point(0, 0);
+            this.label1.Size = new Size(1100, 90);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(1281, 80);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "Bank Account Managment System";
-            this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // GBInfo
-            // 
-            this.GBInfo.BackColor = System.Drawing.SystemColors.ActiveBorder;
-            this.GBInfo.Controls.Add(this.btnCount);
-            this.GBInfo.Controls.Add(this.btnClear);
-            this.GBInfo.Controls.Add(this.btnDelete);
-            this.GBInfo.Controls.Add(this.btnUpdate);
-            this.GBInfo.Controls.Add(this.btnSave);
-            this.GBInfo.Controls.Add(this.txtDataCreated);
-            this.GBInfo.Controls.Add(this.txtAccountName);
-            this.GBInfo.Controls.Add(this.txtDeposit);
-            this.GBInfo.Controls.Add(this.txtAccountID);
-            this.GBInfo.Controls.Add(this.lblDataCreated);
-            this.GBInfo.Controls.Add(this.lblAccountName);
-            this.GBInfo.Controls.Add(this.lblDeposit);
-            this.GBInfo.Controls.Add(this.lblAccountID);
-            this.GBInfo.Controls.Add(this.lblHeader);
-            this.GBInfo.Location = new System.Drawing.Point(9, 155);
+            this.label1.Text = "BANK ACCOUNT MANAGEMENT SYSTEM";
+            this.label1.Font = new Font("Segoe UI", 22F, FontStyle.Bold);
+            this.label1.ForeColor = Color.White;
+            this.label1.BackColor = Color.Navy;
+            this.label1.TextAlign = ContentAlignment.MiddleCenter;
+            this.GBInfo.Location = new Point(20, 105);
+            this.GBInfo.Size = new Size(1060, 255);
             this.GBInfo.Name = "GBInfo";
-            this.GBInfo.Size = new System.Drawing.Size(1272, 305);
-            this.GBInfo.TabIndex = 2;
-            this.GBInfo.TabStop = false;
-            // 
-            // btnCount
-            // 
-            this.btnCount.BackColor = System.Drawing.Color.OrangeRed;
-            this.btnCount.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnCount.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCount.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnCount.ForeColor = System.Drawing.Color.White;
-            this.btnCount.Location = new System.Drawing.Point(1027, 214);
-            this.btnCount.Name = "btnCount";
-            this.btnCount.Size = new System.Drawing.Size(171, 60);
-            this.btnCount.TabIndex = 14;
-            this.btnCount.Text = "Total Count";
-            this.btnCount.UseVisualStyleBackColor = false;
-            // 
-            // btnClear
-            // 
-            this.btnClear.BackColor = System.Drawing.Color.BlueViolet;
-            this.btnClear.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnClear.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnClear.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnClear.ForeColor = System.Drawing.Color.White;
-            this.btnClear.Location = new System.Drawing.Point(794, 214);
-            this.btnClear.Name = "btnClear";
-            this.btnClear.Size = new System.Drawing.Size(171, 60);
-            this.btnClear.TabIndex = 13;
-            this.btnClear.Text = "Clear";
-            this.btnClear.UseVisualStyleBackColor = false;
-            // 
-            // btnDelete
-            // 
-            this.btnDelete.BackColor = System.Drawing.Color.DodgerBlue;
-            this.btnDelete.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnDelete.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnDelete.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnDelete.Location = new System.Drawing.Point(535, 214);
-            this.btnDelete.Name = "btnDelete";
-            this.btnDelete.Size = new System.Drawing.Size(171, 60);
-            this.btnDelete.TabIndex = 12;
-            this.btnDelete.Text = "Delete";
-            this.btnDelete.UseVisualStyleBackColor = false;
-            // 
-            // btnUpdate
-            // 
-            this.btnUpdate.BackColor = System.Drawing.Color.DarkOrange;
-            this.btnUpdate.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnUpdate.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnUpdate.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnUpdate.Location = new System.Drawing.Point(285, 214);
-            this.btnUpdate.Name = "btnUpdate";
-            this.btnUpdate.Size = new System.Drawing.Size(171, 60);
-            this.btnUpdate.TabIndex = 11;
-            this.btnUpdate.Text = "Update";
-            this.btnUpdate.UseVisualStyleBackColor = false;
-            // 
-            // btnSave
-            // 
-            this.btnSave.BackColor = System.Drawing.Color.MidnightBlue;
-            this.btnSave.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnSave.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnSave.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnSave.ForeColor = System.Drawing.Color.White;
-            this.btnSave.Location = new System.Drawing.Point(33, 214);
-            this.btnSave.Name = "btnSave";
-            this.btnSave.Size = new System.Drawing.Size(171, 60);
-            this.btnSave.TabIndex = 3;
-            this.btnSave.Text = "Save";
-            this.btnSave.UseVisualStyleBackColor = false;
-            this.btnSave.Click += new System.EventHandler(this.btnSave_Click);
-            // 
-            // txtDataCreated
-            // 
-            this.txtDataCreated.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtDataCreated.ForeColor = System.Drawing.SystemColors.WindowText;
-            this.txtDataCreated.Location = new System.Drawing.Point(945, 135);
-            this.txtDataCreated.Name = "txtDataCreated";
-            this.txtDataCreated.Size = new System.Drawing.Size(240, 34);
-            this.txtDataCreated.TabIndex = 10;
-            // 
-            // txtAccountName
-            // 
-            this.txtAccountName.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtAccountName.ForeColor = System.Drawing.SystemColors.WindowText;
-            this.txtAccountName.Location = new System.Drawing.Point(945, 76);
-            this.txtAccountName.Name = "txtAccountName";
-            this.txtAccountName.Size = new System.Drawing.Size(240, 34);
-            this.txtAccountName.TabIndex = 9;
-            // 
-            // txtDeposit
-            // 
-            this.txtDeposit.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtDeposit.ForeColor = System.Drawing.SystemColors.WindowText;
-            this.txtDeposit.Location = new System.Drawing.Point(163, 132);
-            this.txtDeposit.Name = "txtDeposit";
-            this.txtDeposit.Size = new System.Drawing.Size(240, 34);
-            this.txtDeposit.TabIndex = 8;
-            // 
-            // txtAccountID
-            // 
-            this.txtAccountID.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtAccountID.ForeColor = System.Drawing.SystemColors.WindowText;
-            this.txtAccountID.Location = new System.Drawing.Point(163, 75);
-            this.txtAccountID.Name = "txtAccountID";
-            this.txtAccountID.Size = new System.Drawing.Size(240, 34);
-            this.txtAccountID.TabIndex = 7;
-            // 
-            // lblDataCreated
-            // 
-            this.lblDataCreated.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblDataCreated.Location = new System.Drawing.Point(779, 138);
-            this.lblDataCreated.Name = "lblDataCreated";
-            this.lblDataCreated.Size = new System.Drawing.Size(186, 33);
-            this.lblDataCreated.TabIndex = 6;
-            this.lblDataCreated.Text = "Data Created:";
-            // 
-            // lblAccountName
-            // 
-            this.lblAccountName.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblAccountName.Location = new System.Drawing.Point(779, 75);
-            this.lblAccountName.Name = "lblAccountName";
-            this.lblAccountName.Size = new System.Drawing.Size(160, 41);
-            this.lblAccountName.TabIndex = 5;
-            this.lblAccountName.Text = "Account Name:";
-            // 
-            // lblDeposit
-            // 
-            this.lblDeposit.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblDeposit.Location = new System.Drawing.Point(41, 135);
-            this.lblDeposit.Name = "lblDeposit";
-            this.lblDeposit.Size = new System.Drawing.Size(124, 33);
-            this.lblDeposit.TabIndex = 4;
-            this.lblDeposit.Text = "Deposit:";
-            // 
-            // lblAccountID
-            // 
-            this.lblAccountID.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblAccountID.Location = new System.Drawing.Point(41, 76);
-            this.lblAccountID.Name = "lblAccountID";
-            this.lblAccountID.Size = new System.Drawing.Size(134, 33);
-            this.lblAccountID.TabIndex = 3;
-            this.lblAccountID.Text = "Account ID:";
-            // 
-            // lblHeader
-            // 
-            this.lblHeader.BackColor = System.Drawing.SystemColors.MenuHighlight;
-            this.lblHeader.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lblHeader.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblHeader.ForeColor = System.Drawing.SystemColors.Control;
-            this.lblHeader.Location = new System.Drawing.Point(45, -9);
+            this.GBInfo.BackColor = Color.AliceBlue;
+            this.GBInfo.ForeColor = Color.Navy;
+            this.lblHeader.Location = new Point(20, 0);
+            this.lblHeader.Size = new Size(210, 30);
             this.lblHeader.Name = "lblHeader";
-            this.lblHeader.Size = new System.Drawing.Size(220, 41);
-            this.lblHeader.TabIndex = 3;
             this.lblHeader.Text = "Account Information";
-            // 
-            // GBCount
-            // 
-            this.GBCount.BackColor = System.Drawing.Color.DarkGray;
-            this.GBCount.Controls.Add(this.lblDisplayCount);
-            this.GBCount.Controls.Add(this.lblSecondCount);
-            this.GBCount.Location = new System.Drawing.Point(954, 466);
+            this.lblHeader.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            this.lblHeader.ForeColor = Color.White;
+            this.lblHeader.BackColor = Color.Navy;
+            this.lblHeader.TextAlign = ContentAlignment.MiddleCenter;
+            this.lblAccountID.Location = new Point(20, 48);
+            this.lblAccountID.Size = new Size(130, 30);
+            this.lblAccountID.Name = "lblAccountID";
+            this.lblAccountID.Text = "Account ID";
+            this.lblAccountID.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            this.lblAccountID.ForeColor = Color.Navy;
+            this.lblAccountID.TextAlign = ContentAlignment.MiddleCenter;
+            this.lblDeposit.Location = new Point(20, 96);
+            this.lblDeposit.Size = new Size(130, 30);
+            this.lblDeposit.Name = "lblDeposit";
+            this.lblDeposit.Text = "Deposit";
+            this.lblDeposit.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            this.lblDeposit.ForeColor = Color.Navy;
+            this.lblDeposit.TextAlign = ContentAlignment.MiddleCenter;
+            this.lblAccountName.Location = new Point(515, 48);
+            this.lblAccountName.Size = new Size(150, 30);
+            this.lblAccountName.Name = "lblAccountName";
+            this.lblAccountName.Text = "Account Name";
+            this.lblAccountName.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            this.lblAccountName.ForeColor = Color.Navy;
+            this.lblAccountName.TextAlign = ContentAlignment.MiddleCenter;
+            this.lblDataCreated.Location = new Point(515, 96);
+            this.lblDataCreated.Size = new Size(150, 30);
+            this.lblDataCreated.Name = "lblDataCreated";
+            this.lblDataCreated.Text = "Date Created";
+            this.lblDataCreated.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            this.lblDataCreated.ForeColor = Color.Navy;
+            this.lblDataCreated.TextAlign = ContentAlignment.MiddleCenter;
+            this.txtAccountID.Location = new Point(160, 48);
+            this.txtAccountID.Size = new Size(320, 30);
+            this.txtAccountID.Name = "txtAccountID";
+            this.txtAccountID.Font = new Font("Segoe UI", 12F);
+            this.txtDeposit.Location = new Point(160, 96);
+            this.txtDeposit.Size = new Size(320, 30);
+            this.txtDeposit.Name = "txtDeposit";
+            this.txtDeposit.Font = new Font("Segoe UI", 12F);
+            this.txtAccountName.Location = new Point(680, 48);
+            this.txtAccountName.Size = new Size(350, 30);
+            this.txtAccountName.Name = "txtAccountName";
+            this.txtAccountName.Font = new Font("Segoe UI", 12F);
+            this.txtDataCreated.Location = new Point(680, 96);
+            this.txtDataCreated.Size = new Size(350, 30);
+            this.txtDataCreated.Name = "txtDataCreated";
+            this.txtDataCreated.Font = new Font("Segoe UI", 12F);
+            this.txtAccountID.ReadOnly = true;
+            this.btnSave.Location = new Point(20, 165);
+            this.btnSave.Size = new Size(160, 60);
+            this.btnSave.Name = "btnSave";
+            this.btnSave.Text = "Save";
+            this.btnSave.BackColor = Color.ForestGreen;
+            this.btnSave.ForeColor = Color.White;
+            this.btnSave.FlatStyle = FlatStyle.Flat;
+            this.btnSave.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            this.GBInfo.Controls.Add(this.btnSave);
+            this.btnUpdate.Location = new Point(192, 165);
+            this.btnUpdate.Size = new Size(160, 60);
+            this.btnUpdate.Name = "btnUpdate";
+            this.btnUpdate.Text = "Update";
+            this.btnUpdate.BackColor = Color.RoyalBlue;
+            this.btnUpdate.ForeColor = Color.White;
+            this.btnUpdate.FlatStyle = FlatStyle.Flat;
+            this.btnUpdate.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            this.GBInfo.Controls.Add(this.btnUpdate);
+            this.btnDelete.Location = new Point(364, 165);
+            this.btnDelete.Size = new Size(160, 60);
+            this.btnDelete.Name = "btnDelete";
+            this.btnDelete.Text = "Delete";
+            this.btnDelete.BackColor = Color.Firebrick;
+            this.btnDelete.ForeColor = Color.White;
+            this.btnDelete.FlatStyle = FlatStyle.Flat;
+            this.btnDelete.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            this.GBInfo.Controls.Add(this.btnDelete);
+            this.btnClear.Location = new Point(536, 165);
+            this.btnClear.Size = new Size(160, 60);
+            this.btnClear.Name = "btnClear";
+            this.btnClear.Text = "Clear";
+            this.btnClear.BackColor = Color.DimGray;
+            this.btnClear.ForeColor = Color.White;
+            this.btnClear.FlatStyle = FlatStyle.Flat;
+            this.btnClear.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            this.GBInfo.Controls.Add(this.btnClear);
+            this.btnCount.Location = new Point(708, 165);
+            this.btnCount.Size = new Size(160, 60);
+            this.btnCount.Name = "btnCount";
+            this.btnCount.Text = "Total Count";
+            this.btnCount.BackColor = Color.Purple;
+            this.btnCount.ForeColor = Color.White;
+            this.btnCount.FlatStyle = FlatStyle.Flat;
+            this.btnCount.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            this.GBInfo.Controls.Add(this.btnCount);
+            this.btnLoad.Location = new Point(880, 165);
+            this.btnLoad.Size = new Size(160, 60);
+            this.btnLoad.Name = "btnLoad";
+            this.btnLoad.Text = "Load (DataReader)";
+            this.btnLoad.BackColor = Color.Navy;
+            this.btnLoad.ForeColor = Color.White;
+            this.btnLoad.FlatStyle = FlatStyle.Flat;
+            this.btnLoad.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            this.GBInfo.Controls.Add(this.btnLoad);
+            this.GBInfo.Controls.Add(this.lblHeader);
+            this.GBInfo.Controls.Add(this.lblAccountID);
+            this.GBInfo.Controls.Add(this.lblDeposit);
+            this.GBInfo.Controls.Add(this.lblAccountName);
+            this.GBInfo.Controls.Add(this.lblDataCreated);
+            this.GBInfo.Controls.Add(this.txtAccountID);
+            this.GBInfo.Controls.Add(this.txtDeposit);
+            this.GBInfo.Controls.Add(this.txtAccountName);
+            this.GBInfo.Controls.Add(this.txtDataCreated);
+            this.GBCount.Location = new Point(770, 370);
+            this.GBCount.Size = new Size(310, 48);
             this.GBCount.Name = "GBCount";
-            this.GBCount.Size = new System.Drawing.Size(321, 56);
-            this.GBCount.TabIndex = 3;
-            this.GBCount.TabStop = false;
-            // 
-            // lblDisplayCount
-            // 
-            this.lblDisplayCount.BackColor = System.Drawing.Color.DarkOrange;
-            this.lblDisplayCount.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.lblDisplayCount.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblDisplayCount.Location = new System.Drawing.Point(170, 8);
-            this.lblDisplayCount.Name = "lblDisplayCount";
-            this.lblDisplayCount.Size = new System.Drawing.Size(123, 42);
-            this.lblDisplayCount.TabIndex = 1;
-            this.lblDisplayCount.Text = "0";
-            this.lblDisplayCount.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // lblSecondCount
-            // 
-            this.lblSecondCount.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblSecondCount.ForeColor = System.Drawing.Color.CornflowerBlue;
-            this.lblSecondCount.Location = new System.Drawing.Point(6, 8);
+            this.GBCount.BackColor = Color.LightSteelBlue;
+            this.lblSecondCount.Location = new Point(8, 6);
+            this.lblSecondCount.Size = new Size(145, 35);
             this.lblSecondCount.Name = "lblSecondCount";
-            this.lblSecondCount.Size = new System.Drawing.Size(186, 45);
-            this.lblSecondCount.TabIndex = 0;
             this.lblSecondCount.Text = "Total Count:";
-            // 
-            // dataGridView1
-            // 
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(9, 556);
+            this.lblSecondCount.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            this.lblSecondCount.ForeColor = Color.Navy;
+            this.lblSecondCount.TextAlign = ContentAlignment.MiddleCenter;
+            this.lblDisplayCount.Location = new Point(160, 6);
+            this.lblDisplayCount.Size = new Size(135, 35);
+            this.lblDisplayCount.Name = "lblDisplayCount";
+            this.lblDisplayCount.Text = "0";
+            this.lblDisplayCount.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            this.lblDisplayCount.ForeColor = Color.Firebrick;
+            this.lblDisplayCount.BackColor = Color.LemonChiffon;
+            this.lblDisplayCount.TextAlign = ContentAlignment.MiddleCenter;
+            this.GBCount.Controls.Add(this.lblSecondCount);
+            this.GBCount.Controls.Add(this.lblDisplayCount);
+            this.lblRecords.Location = new Point(20, 423);
+            this.lblRecords.Size = new Size(210, 32);
+            this.lblRecords.Name = "lblRecords";
+            this.lblRecords.Text = "Account Records";
+            this.lblRecords.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            this.lblRecords.ForeColor = Color.White;
+            this.lblRecords.BackColor = Color.Navy;
+            this.lblRecords.TextAlign = ContentAlignment.MiddleCenter;
+            this.dataGridView1.Location = new Point(20, 455);
+            this.dataGridView1.Size = new Size(1060, 225);
             this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.RowHeadersWidth = 62;
-            this.dataGridView1.RowTemplate.Height = 28;
-            this.dataGridView1.Size = new System.Drawing.Size(1272, 273);
-            this.dataGridView1.TabIndex = 4;
-            // 
-            // Form1
-            // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1611, 830);
-            this.Controls.Add(this.dataGridView1);
-            this.Controls.Add(this.GBCount);
-            this.Controls.Add(this.GBInfo);
+            this.dataGridView1.ReadOnly = true;
+            this.dataGridView1.AllowUserToAddRows = false;
+            this.dataGridView1.MultiSelect = false;
+            this.dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            this.dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            this.dataGridView1.EnableHeadersVisualStyles = false;
+            this.dataGridView1.ColumnHeadersDefaultCellStyle.BackColor = Color.LightSkyBlue;
+            this.dataGridView1.ColumnHeadersDefaultCellStyle.ForeColor = Color.Black;
+            this.dataGridView1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            this.ClientSize = new Size(1100, 700);
+            this.MinimumSize = new Size(1120, 600);
+            this.BackColor = Color.LightBlue;
+            this.StartPosition = FormStartPosition.CenterScreen;
+            this.Text = "Bank Account Management System";
+            this.Font = new Font("Segoe UI", 10F);
             this.Controls.Add(this.label1);
-            this.ForeColor = System.Drawing.Color.White;
-            this.Name = "Form1";
-            this.Text = "Bank Account Managment System";
-            this.GBInfo.ResumeLayout(false);
-            this.GBInfo.PerformLayout();
-            this.GBCount.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            this.Controls.Add(this.GBInfo);
+            this.Controls.Add(this.GBCount);
+            this.Controls.Add(this.lblRecords);
+            this.Controls.Add(this.dataGridView1);
             this.ResumeLayout(false);
-
         }
-
-        #endregion
-
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.GroupBox GBInfo;
-        private System.Windows.Forms.Label lblHeader;
-        private System.Windows.Forms.TextBox txtDataCreated;
-        private System.Windows.Forms.TextBox txtAccountName;
-        private System.Windows.Forms.TextBox txtDeposit;
-        private System.Windows.Forms.TextBox txtAccountID;
-        private System.Windows.Forms.Label lblDataCreated;
-        private System.Windows.Forms.Label lblAccountName;
-        private System.Windows.Forms.Label lblDeposit;
-        private System.Windows.Forms.Label lblAccountID;
-        private System.Windows.Forms.Button btnCount;
-        private System.Windows.Forms.Button btnClear;
-        private System.Windows.Forms.Button btnDelete;
-        private System.Windows.Forms.Button btnUpdate;
-        private System.Windows.Forms.Button btnSave;
-        private System.Windows.Forms.GroupBox GBCount;
-        private System.Windows.Forms.Label lblDisplayCount;
-        private System.Windows.Forms.Label lblSecondCount;
-        private System.Windows.Forms.DataGridView dataGridView1;
     }
 }
-
